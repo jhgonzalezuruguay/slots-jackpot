@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Slots Jackpot | Fichas Virtuales</title>
+
+  <!-- Vista previa para WhatsApp y redes (Open Graph) -->
+  <meta property="og:title" content="Slots Jackpot - Probá tu suerte" />
+  <meta property="og:description" content="Maquinita tragamonedas de 3 rodillos con fichas virtuales gratis. ¿Llegás al Triple 7?" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0b0e1a;
+      --card: #161b2e;
+      --gold: #f7c948;
+      --gold-dark: #c99210;
+      --accent: #e63946;
+      --wa: #25D366;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e2645 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .machine {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 2px solid rgba(247, 201, 72, 0.35);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .reels-wrapper {
+      background: #0a0d16;
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .reel {
+      background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 25%, #ffffff 75%, #cbd5e1 100%);
+      border-radius: 12px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.25);
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+
+    .reel.spinning {
+      filter: blur(1px);
+      transform: scale(0.97);
+    }
+
+    .reel.win {
+      box-shadow: 0 0 18px var(--gold), inset 0 0 8px rgba(247, 201, 72, 0.7);
+      animation: pulse 0.5s ease-in-out 3;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .message {
+      min-height: 24px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+
+    .bet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin-bottom: 14px;
+    }
+
+    .bet-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .bet-buttons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bet-btn {
+      background: #242c47;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bet-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .spin-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #111;
+      background: linear-gradient(180deg, #ffe07d 0%, var(--gold) 60%, var(--gold-dark) 100%);
+      cursor: pointer;
+      box-shadow: 0 6px 0 #8a6206;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #8a6206;
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .wa-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--wa);
+      color: #062b14;
+      cursor: pointer;
+    }
+
+    .recharge-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #242c47;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .paytable {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .paytable span strong {
+      color: #fff;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 0.7rem;
+      color: #64748b;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <main class="machine">
+    <h1>Slots Jackpot</h1>
+    <p class="subtitle">Juego recreativo · Solo fichas virtuales</p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Fichas</div>
+        <div class="stat-value" id="balance">500</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Récord</div>
+        <div class="stat-value" id="record">500</div>
+      </div>
+    </div>
+
+    <div class="reels-wrapper">
+      <div class="reel" id="reel1">🍒</div>
+      <div class="reel" id="reel2">7️⃣</div>
+      <div class="reel" id="reel3">💎</div>
+    </div>
+
+    <div class="message" id="message">¡Elegí tu apuesta y girá!</div>
+
+    <div class="bet-row">
+      <span class="bet-label">Apuesta:</span>
+      <div class="bet-buttons">
+        <button class="bet-btn active" data-bet="10">10</button>
+        <button class="bet-btn" data-bet="25">25</button>
+        <button class="bet-btn" data-bet="50">50</button>
+        <button class="bet-btn" data-bet="100">100</button>
+      </div>
+    </div>
+
+    <button class="spin-btn" id="spinBtn">GIRAR</button>
+
+    <div class="actions">
+      <button class="wa-btn" id="waBtn">Compartir récord en WhatsApp</button>
+      <button class="recharge-btn" id="rechargeBtn" title="Recargar fichas gratis">+500</button>
+    </div>
+
+    <div class="paytable">
+      <span>7️⃣ 7️⃣ 7️⃣ → <strong>x50</strong></span>
+      <span>💎 💎 💎 → <strong>x25</strong></span>
+      <span>🔔 🔔 🔔 → <strong>x12</strong></span>
+      <span>⭐ ⭐ ⭐ → <strong>x8</strong></span>
+      <span>🍒 🍒 🍒 → <strong>x5</strong></span>
+      <span>2 iguales → <strong>x1.5</strong></span>
+    </div>
+
+    <p class="disclaimer">
+      Solo para entretenimiento. Las fichas no tienen valor monetario ni se pueden canjear por dinero real.
+    </p>
+  </main>
+
+  <script>
+    const SYMBOLS = [
+      { char: '🍒', weight: 28, mult3: 5 },
+      { char: '🍋', weight: 24, mult3: 4 },
+      { char: '⭐', weight: 18, mult3: 8 },
+      { char: '🔔', weight: 14, mult3: 12 },
+      { char: '💎', weight: 10, mult3: 25 },
+      { char: '7️⃣', weight: 6, mult3: 50 }
+    ];
+
+    const STORAGE_KEY_BAL = 'slots_virtual_balance_v1';
+    const STORAGE_KEY_REC = 'slots_virtual_record_v1';
+
+    let balance = parseInt(localStorage.getItem(STORAGE_KEY_BAL), 10);
+    if (isNaN(balance) || balance < 0) balance = 500;
+
+    let record = parseInt(localStorage.getItem(STORAGE_KEY_REC), 10);
+    if (isNaN(record) || record < balance) record = Math.max(500, balance);
+
+    let currentBet = 10;
+    let isSpinning = false;
+
+    const balanceEl = document.getElementById('balance');
+    const recordEl = document.getElementById('record');
+    const messageEl = document.getElementById('message');
+    const spinBtn = document.getElementById('spinBtn');
+    const waBtn = document.getElementById('waBtn');
+    const rechargeBtn = document.getElementById('rechargeBtn');
+    const reels = [
+      document.getElementById('reel1'),
+      document.getElementById('reel2'),
+      document.getElementById('reel3')
+    ];
+
+    function updateUI() {
+      balanceEl.textContent = balance.toLocaleString('es-UY');
+      recordEl.textContent = record.toLocaleString('es-UY');
+      localStorage.setItem(STORAGE_KEY_BAL, String(balance));
+      localStorage.setItem(STORAGE_KEY_REC, String(record));
+    }
+
+    function pickSymbol() {
+      const total = SYMBOLS.reduce((sum, s) => sum + s.weight, 0);
+      let r = Math.random() * total;
+      for (const s of SYMBOLS) {
+        r -= s.weight;
+        if (r <= 0) return s;
+      }
+      return SYMBOLS[0];
+    }
+
+    function playTone(freq, duration = 0.08) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        osc.type = 'triangle';
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    document.querySelectorAll('.bet-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isSpinning) return;
+        document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentBet = parseInt(btn.dataset.bet, 10);
+      });
+    });
+
+    rechargeBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      balance += 500;
+      messageEl.textContent = 'Recargaste +500 fichas gratis.';
+      updateUI();
+    });
+
+    spinBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      if (balance < currentBet) {
+        messageEl.textContent = 'Te quedaste sin fichas. Tocá +500 para seguir.';
+        return;
+      }
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      balance -= currentBet;
+      updateUI();
+
+      reels.forEach(r => {
+        r.classList.remove('win');
+        r.classList.add('spinning');
+      });
+      messageEl.textContent = 'Girando...';
+
+      const finalSymbols = [pickSymbol(), pickSymbol(), pickSymbol()];
+      const stopDelays = [600, 950, 1300];
+
+      const intervals = reels.map((reel, idx) => {
+        return setInterval(() => {
+          reel.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)].char;
+        }, 70 + idx * 10);
+      });
+
+      stopDelays.forEach((delay, idx) => {
+        setTimeout(() => {
+          clearInterval(intervals[idx]);
+          reels[idx].textContent = finalSymbols[idx].char;
+          reels[idx].classList.remove('spinning');
+          playTone(260 + idx * 80, 0.06);
+
+          if (idx === 2) {
+            finishSpin(finalSymbols);
+          }
+        }, delay);
+      });
+    });
+
+    function finishSpin(results) {
+      const [a, b, c] = results;
+      let win = 0;
+
+      if (a.char === b.char && b.char === c.char) {
+        win = Math.round(currentBet * a.mult3);
+        reels.forEach(r => r.classList.add('win'));
+        messageEl.textContent = a.char === '7️⃣'
+          ? `🎉 ¡JACKPOT TRIPLE 7! Ganaste ${win} fichas`
+          : `¡Triple ${a.char}! Ganaste ${win} fichas`;
+        playTone(660, 0.2);
+      } else if (a.char === b.char || b.char === c.char || a.char === c.char) {
+        win = Math.round(currentBet * 1.5);
+        if (a.char === b.char) { reels[0].classList.add('win'); reels[1].classList.add('win'); }
+        if (b.char === c.char) { reels[1].classList.add('win'); reels[2].classList.add('win'); }
+        if (a.char === c.char) { reels[0].classList.add('win'); reels[2].classList.add('win'); }
+        messageEl.textContent = `¡Dos iguales! Recuperaste ${win} fichas`;
+        playTone(440, 0.12);
+      } else {
+        messageEl.textContent = 'Casi... ¡Probá de nuevo!';
+      }
+
+      balance += win;
+      if (balance > record) {
+        record = balance;
+      }
+
+      updateUI();
+      isSpinning = false;
+      spinBtn.disabled = false;
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'spin_slot', { apuesta: currentBet, premio: win });
+      }
+    }
+
+    waBtn.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'compartir_whatsapp', { record_fichas: record });
+      }
+      const url = window.location.href;
+      const text = `Llegué a un récord de ${record.toLocaleString('es-UY')} fichas virtuales en Slots Jackpot 🎰🔥 ¿Podés superarlo? Jugá acá: ${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
